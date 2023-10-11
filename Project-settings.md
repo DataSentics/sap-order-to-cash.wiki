@@ -1,5 +1,3 @@
-# Project Settings
-
 After clonnig the repository, you need to set up environment and databricks connection.
 
 ## Environment Settings
