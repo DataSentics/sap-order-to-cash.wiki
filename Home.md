@@ -19,7 +19,7 @@ git clone https://github.com/DataSentics/sap-order-to-cash.git
 ```
 dbt run
 ```
-4. Now you should have ordertocash table in your Databricks. For creating reports follow [these instructions](#PowerBI%20reports).
+4. Now you should have ordertocash table in your Databricks. For creating reports follow [these instructions](#powerbi-reports).
 
 
 # Settings
