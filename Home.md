@@ -14,7 +14,7 @@ The current repository contains a dbt project and templates for creating reports
 ```
 git clone https://github.com/DataSentics/sap-order-to-cash.git
 ```
-2. Set environment and databricks connection. Detailed guide is described in [separate chapter](Project-settings.md).
+2. Set environment and databricks connection. Detailed guide is described in [separate chapter](Project-settings.md?raw=0).
 3. Run project
 ```
 dbt run
