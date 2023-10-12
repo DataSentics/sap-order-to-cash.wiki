@@ -9,14 +9,65 @@ Using dbt, it transforms all the necessary SAP tables into the ordertocash table
 
 The current repository contains a dbt project and templates for creating reports in Power BI. Ingesting SAP tables into Databricks isn't part of the project.
 
-## How to run
+# How to run
 1. Clone repository
 ```
 git clone https://github.com/DataSentics/sap-order-to-cash.git
 ```
-2. Set environment and databricks connection. Detailed guide is described in [separate chapter](Project-settings.md?raw=0).
+2. Set environment and databricks connection. Detailed guide is described in [separate chapter](#settings).
 3. Run project
 ```
 dbt run
 ```
-4. Now you should have ordertocash table in your Databricks. For creating reports follow [these] (Reports-\(Power-BI\).md) instructions.
+4. Now you should have ordertocash table in your Databricks. For creating reports follow [these instructions](#PowerBI%20reports).
+
+
+# Settings
+<details>
+<summary><h2>Environment Settings</h2></summary>
+
+Create and activate prepared environment.
+```
+conda env create -f environment.yml -p .venv
+conda activate $PWD/.venv
+```
+
+Install all required packages.
+```
+pip install -r requirements.txt
+```
+
+Set environment variable DBT_DATABRICKS_TOKEN, that is required to connect databricks.
+```
+conda env config vars set DBT_DATABRICKS_TOKEN=<your_token>
+```
+</details>
+
+<details>
+<summary><h2>Databricks Connection</h2></summary>
+
+In file `models/schema.yml` set databricks database in which all required SAP tables are prepared.
+
+<img src="images/schema_settings_c.png" alt="schema.yml settings" width="75%">
+
+
+In file `profiles.yml` set your databricks and destination catalog and schema.
+
+<img src="images/profiles_settings_c.png" alt="profiles.yml settings" width="75%">
+</details>
+
+
+# PowerBI reports
+Report templates for Power BI are prepared in folder pbi_templates. 
+
+In Power BI Desktop open selected template. Each template needs just one table (ordertocash), which is the result of running dbt.
+
+First you must provide the Server hostname and HTTP Path for your Databricks SQL Warehouse and location of ordertocash table.
+
+<img src="images/databricks_connection_f.png" alt="Databricks connection" width="75%">
+
+In next step provide credentials to authenticate with your Databricks SQL Warehouse.
+
+Once all the data is loaded, the report is ready.
+
+<img src="https://github.com/DataSentics/sap-order-to-cash/blob/main/img/order_details.png" alt="Order details" width="75%">
