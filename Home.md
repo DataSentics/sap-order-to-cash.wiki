@@ -14,12 +14,12 @@ The current repository contains a dbt project and templates for creating reports
 ```
 git clone https://github.com/DataSentics/sap-order-to-cash.git
 ```
-2. Set environment and databricks connection. Detailed guide is described in [separate chapter](#settings).
+2. Set environment and databricks connection. Detailed guide is described in separate chapter [Settings](#settings).
 3. Run project
 ```
 dbt run
 ```
-4. Now you should have ordertocash table in your Databricks. For creating reports follow [these instructions](#powerbi-reports).
+4. Now you should have ordertocash table in your Databricks. For creating reports follow instructions in chapter [PowerBI reports](#powerbi-reports).
 
 
 # Settings
